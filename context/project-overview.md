@@ -492,6 +492,13 @@ Freemium model.
 - Syntax highlighting for code blocks (e.g. [Shiki](https://shiki.style))
 - Inspiration: [Notion](https://notion.so), [Linear](https://linear.app), [Raycast](https://raycast.com)
 
+### Screenshots
+Refer to the screenshots below as a base for the dashboard UI. It does not have to be exact. Use it as a reference.
+
+- @context/screenshot/dashboard-ui-main.png
+- @context/screenshot/dashboard-ui-drawer.png
+
+
 ### Layout
 
 ```
