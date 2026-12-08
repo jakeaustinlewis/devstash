@@ -20,3 +20,4 @@
 
 - **Initial setup** (2026-11-10): Next.js 16 + React 19 + Tailwind v4 scaffold (Create Next App), added CLAUDE.md and context docs, pushed to GitHub (`jakeaustinlewis/devstash`).
 - **Dashboard UI Phase 1** (2026-12-06): Initialized shadcn/ui (Button, Input, Kbd), added /dashboard layout with top bar (search + New item, display only) and Sidebar/Main placeholders, dark mode by default with lime-accent theme, moved mock data to src/lib/mock-data.ts.
+- **Dashboard UI Phase 2** (2026-12-07): Collapsible sidebar (shadcn Sidebar, icon mode, Cmd+B) with item types linking to /items/[type], favorite and recent collections, user avatar area; slide-out drawer on mobile with a top bar toggle. Added item type color tokens and icon map (src/lib/item-types.ts), rewrote use-mobile hook with useSyncExternalStore, and disabled Next.js agent upgrade reminders (`experimental.agentUpgrade: false`).

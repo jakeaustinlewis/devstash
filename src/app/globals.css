@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* System item type colors (see project-overview.md) */
+@theme {
+  --color-type-snippet: #3b82f6;
+  --color-type-prompt: #8b5cf6;
+  --color-type-note: #fde047;
+  --color-type-command: #f97316;
+  --color-type-link: #10b981;
+  --color-type-file: #6b7280;
+  --color-type-image: #ec4899;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
