@@ -16,20 +16,15 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { getItemTypeIcon, getItemTypeTextColor } from "@/lib/item-types";
-import {
-  MOCK_COLLECTIONS,
-  MOCK_ITEM_TYPES,
-  MOCK_USER,
-  type Collection,
-} from "@/lib/mock-data";
+import { getFavoriteCollections, getRecentCollections } from "@/lib/dashboard";
+import { ItemTypeIcon } from "@/components/dashboard/ItemTypeIcon";
+import { getItemTypeTextColor } from "@/lib/item-types";
+import { MOCK_ITEM_TYPES, MOCK_USER, type Collection } from "@/lib/mock-data";
 
 const RECENT_COLLECTIONS_LIMIT = 5;
 
-const favoriteCollections = MOCK_COLLECTIONS.filter((c) => c.isFavorite);
-const recentCollections = [...MOCK_COLLECTIONS]
-  .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-  .slice(0, RECENT_COLLECTIONS_LIMIT);
+const favoriteCollections = getFavoriteCollections();
+const recentCollections = getRecentCollections(RECENT_COLLECTIONS_LIMIT);
 
 function getInitials(name: string): string {
   return name
@@ -87,21 +82,18 @@ export function AppSidebar() {
           <SidebarGroupLabel>Item Types</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {MOCK_ITEM_TYPES.map((type) => {
-                const Icon = getItemTypeIcon(type.icon);
-                return (
-                  <SidebarMenuItem key={type.id}>
-                    <SidebarMenuButton
-                      tooltip={type.name}
-                      render={<Link href={`/items/${type.slug}`} />}
-                    >
-                      <Icon className={getItemTypeTextColor(type.id)} />
-                      <span>{type.name}</span>
-                    </SidebarMenuButton>
-                    <SidebarMenuBadge>{type.itemCount}</SidebarMenuBadge>
-                  </SidebarMenuItem>
-                );
-              })}
+              {MOCK_ITEM_TYPES.map((type) => (
+                <SidebarMenuItem key={type.id}>
+                  <SidebarMenuButton
+                    tooltip={type.name}
+                    render={<Link href={`/items/${type.slug}`} />}
+                  >
+                    <ItemTypeIcon icon={type.icon} className={getItemTypeTextColor(type.id)} />
+                    <span>{type.name}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuBadge>{type.itemCount}</SidebarMenuBadge>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
